@@ -121,4 +121,17 @@ mod testler {
         let satir = "Dec 10 11:04:45 LabSZ sshd[1]: Failed password for root from abc port 22 ssh2";
         assert_eq!(ayristir(satir), None);
     }
+
+    #[test]
+    fn normal_satir_bir_sayilir() {
+        let satir = "Failed password for root from 192.0.2.1 port 22 ssh2";
+        assert_eq!(tekrar_sayisi(satir), 1);
+    }
+
+    #[test]
+    fn tekrarlanan_satir_bes_sayilir() {
+        let satir =
+            "message repeated 5 times: [ Failed password for root from 192.0.2.1 port 22 ssh2]";
+        assert_eq!(tekrar_sayisi(satir), 5);
+    }
 }

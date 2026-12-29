@@ -1,8 +1,8 @@
 mod butunluk;
 mod log;
+mod oltalama;
 mod port;
 mod sir;
-
 use clap::{Parser, Subcommand};
 use std::error::Error;
 
@@ -15,8 +15,13 @@ struct Arayuz {
 
 #[derive(Subcommand)]
 enum Komut {
+    Oltalama {
+        adres: String,
+    },
     /// Dosyalarda sızmış parola ve anahtar arar
-    Sir { yol: String },
+    Sir {
+        yol: String,
+    },
     /// Logda parola tahmin saldırısı arar
     Log {
         /// İncelenecek SSH log dosyası
@@ -46,6 +51,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         Komut::Sir { yol } => sir::calistir(&yol),
         Komut::Log { dosya, esik } => log::calistir(&dosya, esik),
         Komut::Port { ilk, son, kayit } => port::calistir(ilk, son, kayit.as_deref()),
+        Komut::Oltalama { adres } => oltalama::calistir(&adres),
         Komut::Butunluk {
             islem,
             klasor,
