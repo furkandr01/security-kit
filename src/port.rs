@@ -2,12 +2,12 @@ use sha2::{Digest, Sha256};
 use std::io;
 use std::path::Path;
 
+use std::error::Error;
 use std::fs;
 use std::net::{Ipv4Addr, SocketAddr, TcpStream};
 use std::sync::mpsc;
 use std::thread;
 use std::time::{Duration, Instant};
-use std::{error::Error};
 
 fn acik_mi(port: u16) -> bool {
     let adres = SocketAddr::from((Ipv4Addr::LOCALHOST, port));
